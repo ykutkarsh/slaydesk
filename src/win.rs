@@ -67,7 +67,11 @@ unsafe fn find_worker_w() -> Result<HWND, String> {
     }
 
     if worker_w.0.is_null() {
-        return Err("WorkerW desktop layer not found".into());
+        worker_w = FindWindowExW(progman, HWND(null_mut()), w!("WorkerW"), None)
+            .unwrap_or(HWND(null_mut()));
+        if worker_w.0.is_null() {
+            worker_w = progman;
+        }
     }
     Ok(worker_w)
 }
